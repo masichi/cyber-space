@@ -1,7 +1,7 @@
 // ============================================================
 // Cyberspace Cafe — Shared Utilities
 // Handles: Cart localStorage, API fetch helper, Toasts,
-// and Booking Form logic (dropdowns & submission).
+//          Booking Form logic, and Mobile Menu Toggle.
 // ============================================================
 
 const CART_KEY = 'cyberspace_cart';
@@ -115,6 +115,17 @@ document.addEventListener('DOMContentLoaded', () => {
         showToast('Booking failed. Please try again.', 'error');
         console.error(err);
       }
+    });
+  }
+
+  // 4. Mobile Menu Toggle (The code you were asking for!)
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const navLinks = document.getElementById('navLinks');
+  
+  if (mobileMenuBtn && navLinks) {
+    mobileMenuBtn.addEventListener('click', () => {
+      // This toggles the 'show' class on and off when clicked
+      navLinks.classList.toggle('show');
     });
   }
 });
