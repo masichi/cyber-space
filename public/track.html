@@ -13,12 +13,22 @@
   <header class="navbar">
     <div class="container nav-wrapper">
       <a href="index.html" class="logo"><i class="fas fa-wifi"></i> Cyberspace <span>Cafe</span></a>
-      <nav class="nav-links">
+      
+      <nav class="nav-links" id="navLinks">
         <a href="index.html">Home</a>
         <a href="shop.html">Shop</a>
         <a href="track.html" style="color: var(--primary); font-weight: 700;">Track Order</a>
         <a href="cart.html" class="cart-btn"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></a>
       </nav>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <a href="cart.html" class="cart-btn" aria-label="Cart" style="display:none;">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCountMobile">0</span>
+      </a>
     </div>
   </header>
 
@@ -39,7 +49,6 @@
         </button>
       </div>
 
-      <!-- Results will appear here -->
       <div id="trackResults" style="margin-top: 30px;"></div>
     </div>
   </section>

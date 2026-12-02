@@ -15,21 +15,23 @@
     <div class="container nav-wrapper">
       <a href="index.html" class="logo"><i class="fas fa-wifi"></i> Cyberspace <span>Cafe</span></a>
       
-      <nav class="nav-links">
+      <!-- ADDED id="navLinks" -->
+      <nav class="nav-links" id="navLinks">
         <a href="index.html">Home</a>
         <a href="#services">Services</a>
         <a href="shop.html">Shop</a>
+        <a href="track.html" style="color: var(--primary); font-weight: 700;">Track Order</a>
         <a href="#booking">Book Service</a>
-        <a href="track.html" style="color: var(--primary); font-weight: 700;">Track Order</a>        
-        <!-- ADMIN LINK -->
         <a href="admin-login.html" style="color: var(--primary); font-weight: 700; border-left: 1px solid var(--border); padding-left: 20px;">
           <i class="fas fa-user-shield"></i> Admin
         </a>
       </nav>
-      
+
+      <!-- ADDED MOBILE MENU BUTTON -->
       <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
         <i class="fas fa-bars"></i>
       </button>
+
       <a href="cart.html" class="cart-btn" aria-label="Cart">
         <i class="fas fa-shopping-cart"></i>
         <span class="cart-count" id="cartCount">0</span>
@@ -212,7 +214,6 @@
         <div class="footer-col">
           <h5>Contact</h5>
           <ul>
-            <!-- UPDATED LOCATION, PHONE NUMBER AND EMAIL BELOW -->
             <li><i class="fas fa-map-marker-alt"></i> Ngong, along Forest Lane Road, Kajiado North</li>
             <li><i class="fas fa-phone"></i> +254 746 828 136</li>
             <li><i class="fas fa-envelope"></i> space.uvw@gmail.com</li>
@@ -221,7 +222,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <div>© 2026 Cyberspace Cafe. All rights reserved.</div>
+        <div>© 2025 Cyberspace Cafe. All rights reserved.</div>
         <div style="display:flex;gap:24px;">
           <a href="#" style="color:#94a3b8;text-decoration:none;">Privacy</a>
           <a href="#" style="color:#94a3b8;text-decoration:none;">Terms</a>

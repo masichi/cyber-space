@@ -10,12 +10,11 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- NAVBAR -->
   <header class="navbar">
     <div class="container nav-wrapper">
       <a href="index.html" class="logo"><i class="fas fa-wifi"></i> Cyberspace <span>Cafe</span></a>
       
-      <nav class="nav-links">
+      <nav class="nav-links" id="navLinks">
         <a href="index.html">Home</a>
         <a href="shop.html">Shop</a>
         <a href="track.html" style="color: var(--primary); font-weight: 700;">Track Order</a>
@@ -25,6 +24,10 @@
         </a>
       </nav>
 
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
       <a href="cart.html" class="cart-btn" aria-label="Cart">
         <i class="fas fa-shopping-cart"></i>
         <span class="cart-count" id="cartCount">0</span>
@@ -32,7 +35,6 @@
     </div>
   </header>
 
-  <!-- CART SECTION -->
   <section>
     <div class="container">
       <div class="section-header">
@@ -41,22 +43,14 @@
       </div>
 
       <div class="cart-layout">
-        <!-- Cart Items Container -->
-        <div class="cart-items" id="cartItemsContainer">
-          <!-- Javascript will populate this. The empty state is handled in cart.js -->
-        </div>
+        <div class="cart-items" id="cartItemsContainer"></div>
 
-        <!-- Order Summary -->
         <div class="summary" id="summaryBox" style="display:none;">
           <h3>Order summary</h3>
-          
-          <!-- Javascript will populate this -->
           <div id="summaryRows"></div>
-          
           <button class="btn btn-primary btn-block" id="checkoutBtn" style="margin-top:16px;">
             <i class="fas fa-lock"></i> Proceed to checkout
           </button>
-          
           <div style="text-align:center; margin-top:14px;">
             <a href="shop.html" style="color:var(--gray); font-size:0.85rem; text-decoration:none;">
               <i class="fas fa-arrow-left"></i> Continue shopping
@@ -67,7 +61,6 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer style="margin-top: 60px;">
     <div class="container">
       <div class="footer-bottom" style="border-top:none; padding-top:0; justify-content: center;">
@@ -78,7 +71,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- Load shared utilities FIRST, then cart logic -->
   <script src="js/main.js"></script>
   <script src="js/cart.js"></script>
 </body>

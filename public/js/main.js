@@ -69,20 +69,14 @@ async function loadBookingServices() {
   
   try {
     const services = await api('/api/services');
-    
-    // Clear existing options and add the default placeholder
     sel.innerHTML = '<option value="">Select a service…</option>';
-    
-    // Loop through services and create an option for each
     services.forEach(s => {
-      // Format as Ksh 1500 instead of $1500.00
       sel.innerHTML += `
         <option value="${s.name}">
           ${s.name} — Ksh ${s.price} (${s.duration})
         </option>
       `;
     });
-    
   } catch (e) { 
     console.error('Failed to load services:', e);
     sel.innerHTML = '<option value="">Error loading services</option>';
@@ -91,24 +85,16 @@ async function loadBookingServices() {
 
 // Init on page load
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Update cart count everywhere
   updateCartCount();
-  
-  // 2. Load booking services if the dropdown exists
   loadBookingServices();
 
-  // 3. Handle booking form submit
   const bookingForm = document.getElementById('bookingForm');
   if (bookingForm) {
     bookingForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const data = Object.fromEntries(new FormData(bookingForm).entries());
-      
       try {
-        await api('/api/bookings', { 
-          method: 'POST', 
-          body: JSON.stringify(data) 
-        });
+        await api('/api/bookings', { method: 'POST', body: JSON.stringify(data) });
         showToast("Booking request sent! We'll contact you shortly.", 'success');
         bookingForm.reset();
       } catch (err) {
@@ -118,13 +104,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Mobile Menu Toggle (The code you were asking for!)
+  // ---------- Mobile Menu Toggle ----------
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const navLinks = document.getElementById('navLinks');
   
   if (mobileMenuBtn && navLinks) {
-    mobileMenuBtn.addEventListener('click', () => {
-      // This toggles the 'show' class on and off when clicked
+    mobileMenuBtn.addEventListener('click', (e) => {
+      e.preventDefault(); // Prevents any weird default button behavior
       navLinks.classList.toggle('show');
     });
   }
