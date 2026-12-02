@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | Cyberspace Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo"><i class="fas fa-wifi"></i> Cyberspace <span>Cafe</span></a>
+      
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="track.html" style="color: var(--primary); font-weight: 700;">Track Order</a>
+        <a href="index.html#booking">Book Service</a>
+        <a href="admin-login.html" style="color: var(--primary); font-weight: 700; border-left: 1px solid var(--border); padding-left: 20px;">
+          <i class="fas fa-user-shield"></i> Admin
+        </a>
+      </nav>
+
+      <a href="cart.html" class="cart-btn" aria-label="Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- CART SECTION -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <h2>Your cart</h2>
+        <p>Review your items and checkout securely.</p>
+      </div>
+
+      <div class="cart-layout">
+        <!-- Cart Items Container -->
+        <div class="cart-items" id="cartItemsContainer">
+          <!-- Javascript will populate this. The empty state is handled in cart.js -->
+        </div>
+
+        <!-- Order Summary -->
+        <div class="summary" id="summaryBox" style="display:none;">
+          <h3>Order summary</h3>
+          
+          <!-- Javascript will populate this -->
+          <div id="summaryRows"></div>
+          
+          <button class="btn btn-primary btn-block" id="checkoutBtn" style="margin-top:16px;">
+            <i class="fas fa-lock"></i> Proceed to checkout
+          </button>
+          
+          <div style="text-align:center; margin-top:14px;">
+            <a href="shop.html" style="color:var(--gray); font-size:0.85rem; text-decoration:none;">
+              <i class="fas fa-arrow-left"></i> Continue shopping
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="margin-top: 60px;">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0; justify-content: center;">
+        <div>© 2025 Cyberspace Cafe. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Load shared utilities FIRST, then cart logic -->
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

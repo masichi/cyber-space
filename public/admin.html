@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Cyberspace Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- Top bar -->
+  <header class="admin-topbar">
+    <div class="admin-topbar-inner">
+      <a href="admin.html" class="admin-logo">
+        <i class="fas fa-shield-alt"></i> Cyberspace <span>Admin</span>
+      </a>
+      <div class="admin-topbar-right">
+        <a href="index.html" class="admin-topbar-link" target="_blank">
+          <i class="fas fa-store"></i> View store
+        </a>
+        <button class="admin-logout" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-container">
+
+    <!-- Sidebar tabs -->
+    <aside class="admin-sidebar">
+      <button class="admin-nav-btn active" data-tab="dashboard">
+        <i class="fas fa-chart-line"></i> Dashboard
+      </button>
+      <button class="admin-nav-btn" data-tab="products">
+        <i class="fas fa-box"></i> Products
+      </button>
+      <button class="admin-nav-btn" data-tab="orders">
+        <i class="fas fa-shopping-bag"></i> Orders
+      </button>
+      <button class="admin-nav-btn" data-tab="bookings">
+        <i class="fas fa-calendar-check"></i> Bookings
+      </button>
+    </aside>
+
+    <!-- Main panel -->
+    <main class="admin-main">
+
+      <!-- DASHBOARD TAB -->
+      <section class="admin-tab active" id="tab-dashboard">
+        <div class="admin-header">
+          <h2>Dashboard</h2>
+          <p>Overview of your store activity</p>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card"><i class="fas fa-box"></i><div><span class="stat-value" id="statProducts">—</span><span class="stat-label">Products</span></div></div>
+          <div class="stat-card"><i class="fas fa-shopping-bag"></i><div><span class="stat-value" id="statOrders">—</span><span class="stat-label">Total orders</span></div></div>
+          <div class="stat-card"><i class="fas fa-clock"></i><div><span class="stat-value" id="statPendingOrders">—</span><span class="stat-label">Pending orders</span></div></div>
+          <div class="stat-card"><i class="fas fa-calendar-check"></i><div><span class="stat-value" id="statBookings">—</span><span class="stat-label">Bookings</span></div></div>
+          <div class="stat-card"><i class="fas fa-exclamation-triangle"></i><div><span class="stat-value" id="statLowStock">—</span><span class="stat-label">Low stock</span></div></div>
+          <div class="stat-card success"><i class="fas fa-dollar-sign"></i><div><span class="stat-value" id="statRevenue">—</span><span class="stat-label">Revenue</span></div></div>
+        </div>
+
+        <div class="admin-header" style="margin-top:32px;">
+          <h3 style="font-size:1.15rem;">Recent orders</h3>
+        </div>
+        <div id="recentOrders" class="admin-table-wrap"></div>
+      </section>
+
+      <!-- PRODUCTS TAB -->
+      <section class="admin-tab" id="tab-products">
+        <div class="admin-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2>Products</h2>
+            <p>Add, edit, and remove products from your store</p>
+          </div>
+          <button class="btn btn-primary" id="addProductBtn">
+            <i class="fas fa-plus"></i> Add product
+          </button>
+        </div>
+
+        <div class="admin-toolbar">
+          <input type="text" id="productSearch" placeholder="🔍 Search products…" class="admin-search">
+        </div>
+
+        <div id="productsTable" class="admin-table-wrap"></div>
+      </section>
+
+      <!-- ORDERS TAB -->
+      <section class="admin-tab" id="tab-orders">
+        <div class="admin-header">
+          <h2>Orders</h2>
+          <p>View customer orders and update their status</p>
+        </div>
+        <div class="admin-toolbar">
+          <select id="orderStatusFilter" class="admin-search" style="max-width:200px;">
+            <option value="">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="paid">Paid</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div id="ordersTable" class="admin-table-wrap"></div>
+      </section>
+
+      <!-- BOOKINGS TAB -->
+      <section class="admin-tab" id="tab-bookings">
+        <div class="admin-header">
+          <h2>Service bookings</h2>
+          <p>Manage booked services from your customers</p>
+        </div>
+        <div id="bookingsTable" class="admin-table-wrap"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- PRODUCT MODAL (Add / Edit) -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal" style="max-width:600px;">
+      <button class="modal-close" id="closeProductModal"><i class="fas fa-times"></i></button>
+      <h3 id="productModalTitle">Add product</h3>
+
+      <form id="productForm" enctype="multipart/form-data">
+        <input type="hidden" name="id" id="productId">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name <span class="req">*</span></label>
+            <input type="text" name="name" id="pName" required>
+          </div>
+          <div class="form-group">
+            <label>Brand</label>
+            <input type="text" name="brand" id="pBrand" placeholder="TP-Link">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category</label>
+            <select name="category" id="pCategory">
+              <option value="Router">Router</option>
+              <option value="Hotspot">Access Point / Hotspot</option>
+              <option value="Extender">Extender</option>
+              <option value="Networking">Networking</option>
+              <option value="Accessory">Accessory</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Price ($) <span class="req">*</span></label>
+            <input type="number" name="price" id="pPrice" min="0" step="0.01" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Stock</label>
+            <input type="number" name="stock" id="pStock" min="0" step="1" value="0">
+          </div>
+          <div class="form-group">
+            <label>Rating (0–5)</label>
+            <input type="number" name="rating" id="pRating" min="0" max="5" step="0.1" value="4.5">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea name="description" id="pDescription" rows="3" placeholder="Short product description…"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Product image</label>
+          <div class="image-upload">
+            <div class="image-preview" id="imagePreview">
+              <span id="imagePreviewContent">📦</span>
+            </div>
+            <div style="flex:1;">
+              <input type="file" name="imageFile" id="pImageFile" accept="image/*" style="display:none;">
+              <button type="button" class="btn btn-secondary btn-sm" id="chooseFileBtn">
+                <i class="fas fa-upload"></i> Choose image
+              </button>
+              <p style="font-size:0.78rem;color:var(--gray);margin-top:6px;">JPG, PNG, WEBP or GIF — max 5 MB</p>
+              <div class="form-group" style="margin-top:10px;margin-bottom:0;">
+                <label style="font-size:0.78rem;">Or use an emoji</label>
+                <input type="text" name="image" id="pImageEmoji" placeholder="📶" maxlength="4" style="padding:8px 12px;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="saveProductBtn">
+          <i class="fas fa-save"></i> Save product
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

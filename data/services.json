@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "WiFi Installation (Monthly - Own Router)",
+    "duration": "Monthly",
+    "price": 1500
+  },
+  {
+    "id": 2,
+    "name": "Cyber Services (Browsing/Internet)",
+    "duration": "Per session",
+    "price": 10
+  },
+  {
+    "id": 3,
+    "name": "Printing",
+    "duration": "Per page",
+    "price": 10
+  },
+  {
+    "id": 4,
+    "name": "Photocopy",
+    "duration": "Per page",
+    "price": 5
+  },
+  {
+    "id": 5,
+    "name": "Lamination",
+    "duration": "Per document",
+    "price": 50
+  },
+  {
+    "id": 6,
+    "name": "Binding",
+    "duration": "Per document",
+    "price": 70
+  },
+  {
+    "id": 7,
+    "name": "Hotspot Setup & Installation",
+    "duration": "One-time setup",
+    "price": 5000
+  },
+  {
+    "id": 8,
+    "name": "CCTV Installation",
+    "duration": "One-time setup",
+    "price": 4500
+  }
+]

@@ -1,0 +1,133 @@
+[
+  {
+    "customer": {
+      "name": "lamech masichi",
+      "email": "kodakhuncho09@gmail.com",
+      "phone": "254758415168",
+      "address": "Ngong",
+      "city": "Nairobi",
+      "state": "Nairobi",
+      "zip": "01100",
+      "country": "KE",
+      "notes": "",
+      "deliveryMethod": "pickup",
+      "paymentMethod": "cod"
+    },
+    "items": [
+      {
+        "id": 2,
+        "name": "Netgear Nighthawk R7000",
+        "price": 149.99,
+        "image": "📡",
+        "brand": "Netgear",
+        "qty": 2
+      },
+      {
+        "id": 3,
+        "name": "Asus RT-AX58U WiFi 6",
+        "price": 129.99,
+        "image": "📶",
+        "brand": "Asus",
+        "qty": 1
+      }
+    ],
+    "subtotal": 429.97,
+    "delivery": 0,
+    "tax": 0,
+    "total": 429.97,
+    "status": "delivered",
+    "id": 1796195242335,
+    "createdAt": "2026-12-02T07:07:22.335Z",
+    "updatedAt": "2026-12-02T08:11:39.856Z"
+  },
+  {
+    "customer": {
+      "name": "lamech masichi",
+      "email": "kodakhuncho09@gmail.com",
+      "phone": "254722880999",
+      "address": "Ngong",
+      "city": "Nairobi",
+      "state": "nairobi",
+      "zip": "01100",
+      "country": "KE",
+      "notes": "",
+      "deliveryMethod": "pickup",
+      "paymentMethod": "mpesa"
+    },
+    "items": [
+      {
+        "id": 1,
+        "name": "TP-Link Archer AX21 WiFi 6 Router",
+        "price": 79.99,
+        "image": "/uploads/product-1796192642734-7927.jpeg",
+        "brand": "TP-Link",
+        "qty": 1
+      },
+      {
+        "id": 2,
+        "name": "Netgear Nighthawk R7000",
+        "price": 149.99,
+        "image": "📡",
+        "brand": "Netgear",
+        "qty": 3
+      },
+      {
+        "id": 3,
+        "name": "Asus RT-AX58U WiFi 6",
+        "price": 129.99,
+        "image": "📶",
+        "brand": "Asus",
+        "qty": 1
+      },
+      {
+        "id": 4,
+        "name": "Linksys MR7350 Mesh Router",
+        "price": 99.99,
+        "image": "📡",
+        "brand": "Linksys",
+        "qty": 1
+      }
+    ],
+    "subtotal": 759.94,
+    "delivery": 0,
+    "tax": 0,
+    "total": 759.94,
+    "status": "paid",
+    "id": 1796195743640,
+    "createdAt": "2026-12-02T07:15:43.640Z",
+    "updatedAt": "2026-12-02T07:31:13.344Z"
+  },
+  {
+    "customer": {
+      "name": "yvw lamech",
+      "email": "kodakhuncho09@gmail.com",
+      "phone": "254722880999",
+      "address": "Ngong",
+      "city": "Nairobi",
+      "state": "Grand Cayman",
+      "zip": "01100",
+      "country": "KE",
+      "notes": "",
+      "deliveryMethod": "standard",
+      "paymentMethod": "mpesa"
+    },
+    "items": [
+      {
+        "id": 2,
+        "name": "Netgear Nighthawk R7000",
+        "price": 19500,
+        "image": "/uploads/product-1796196897728-322730.jfif",
+        "brand": "Netgear",
+        "qty": 1
+      }
+    ],
+    "subtotal": 19500,
+    "delivery": 200,
+    "tax": 0,
+    "total": 19700,
+    "status": "paid",
+    "id": 1796197276079,
+    "createdAt": "2026-12-02T07:41:16.079Z",
+    "updatedAt": "2026-12-02T07:41:34.560Z"
+  }
+]

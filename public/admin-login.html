@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Cyberspace Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .login-card {
+      background: #fff; border-radius: 24px; padding: 40px;
+      max-width: 420px; width: 100%; box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    }
+    .login-logo {
+      text-align: center; margin-bottom: 28px;
+    }
+    .login-logo i {
+      font-size: 2.8rem; color: var(--primary);
+      background: #eff6ff; width: 80px; height: 80px;
+      border-radius: 24px; display: inline-flex;
+      align-items: center; justify-content: center; margin-bottom: 12px;
+    }
+    .login-logo h1 { font-size: 1.5rem; font-weight: 800; color: var(--dark); }
+    .login-logo p { color: var(--gray); font-size: 0.9rem; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="login-logo">
+      <i class="fas fa-shield-alt"></i>
+      <h1>Admin Login</h1>
+      <p>Cyberspace Cafe — Staff Access</p>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Admin password</label>
+        <input type="password" id="adminPassword" required placeholder="Enter admin password" autofocus>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">
+        <i class="fas fa-sign-in-alt"></i> Sign in
+      </button>
+      <p id="loginError" style="color:var(--danger);font-size:0.85rem;text-align:center;margin-top:14px;display:none;"></p>
+    </form>
+
+    <div style="text-align:center;margin-top:24px;">
+      <a href="index.html" style="color:var(--gray);font-size:0.85rem;text-decoration:none;">
+        <i class="fas fa-arrow-left"></i> Back to store
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const errorEl = document.getElementById('loginError');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.style.display = 'none';
+      const password = document.getElementById('adminPassword').value;
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Login failed');
+
+        localStorage.setItem('adminToken', data.token);
+        window.location.href = 'admin.html';
+      } catch (err) {
+        errorEl.textContent = err.message;
+        errorEl.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

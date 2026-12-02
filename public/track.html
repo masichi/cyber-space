@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order | Cyberspace Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo"><i class="fas fa-wifi"></i> Cyberspace <span>Cafe</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="track.html" style="color: var(--primary); font-weight: 700;">Track Order</a>
+        <a href="cart.html" class="cart-btn"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <section style="padding: 60px 0;">
+    <div class="container" style="max-width: 600px;">
+      <div class="section-header">
+        <h2>Track Your Order</h2>
+        <p>Enter your phone number to see the delivery status.</p>
+      </div>
+
+      <div style="background:#fff; padding:32px; border-radius:20px; border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,0.04);">
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="trackPhone" placeholder="+254 746 828 136" required>
+        </div>
+        <button id="trackBtn" class="btn btn-primary btn-block">
+          <i class="fas fa-search"></i> Track Order
+        </button>
+      </div>
+
+      <!-- Results will appear here -->
+      <div id="trackResults" style="margin-top: 30px;"></div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('trackBtn').addEventListener('click', async () => {
+      const phone = document.getElementById('trackPhone').value.trim();
+      const resultsDiv = document.getElementById('trackResults');
+      if (!phone) return showToast('Please enter your phone number', 'error');
+
+      resultsDiv.innerHTML = '<div style="text-align:center; padding: 20px;"><i class="fas fa-spinner fa-spin fa-2x"></i></div>';
+
+      try {
+        const orders = await api(`/api/track?phone=${encodeURIComponent(phone)}`);
+        
+        if (orders.length === 0) {
+          resultsDiv.innerHTML = `<div class="empty-state"><i class="fas fa-box-open"></i><p>No orders found for this phone number.</p></div>`;
+          return;
+        }
+
+        resultsDiv.innerHTML = orders.map(o => {
+          let statusColor = 'var(--primary)';
+          if (o.status === 'delivered') statusColor = 'var(--success)';
+          if (o.status === 'cancelled') statusColor = 'var(--danger)';
+
+          return `
+            <div style="background:#fff; padding:20px; border-radius:16px; border:1px solid var(--border); margin-bottom:16px; box-shadow:0 4px 12px rgba(0,0,0,0.02);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <strong style="font-size:1.1rem;">Order #${o.id}</strong>
+                <span style="color:${statusColor}; font-weight:800; text-transform:uppercase; font-size:0.85rem; letter-spacing:0.05em;">
+                  <i class="fas fa-circle" style="font-size:0.6rem; margin-right:4px;"></i>${o.status}
+                </span>
+              </div>
+              <div style="font-size:0.85rem; color:var(--gray); margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:12px;">
+                ${o.items.map(i => `<div style="margin-bottom:4px;"><strong>${i.qty}x</strong> ${i.name}</div>`).join('')}
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.95rem;">
+                <span>Total Amount:</span>
+                <strong>Ksh ${o.total.toLocaleString()}</strong>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        resultsDiv.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Error tracking order: ${err.message}</p></div>`;
+      }
+    });
+  </script>
+</body>
+</html>

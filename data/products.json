@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "name": "TP-Link Archer AX21 WiFi 6 Router",
+    "category": "Router",
+    "brand": "TP-Link",
+    "price": 4000,
+    "stock": 25,
+    "rating": 4.6,
+    "image": "/uploads/product-1796196794724-512677.jpg",
+    "description": "Dual-band WiFi 6 router with 1.8Gbps speed, 4 antennas, WPA3 security."
+  },
+  {
+    "id": 2,
+    "name": "Netgear Nighthawk R7000",
+    "category": "Router",
+    "brand": "Netgear",
+    "price": 19500,
+    "stock": 15,
+    "rating": 4.7,
+    "image": "/uploads/product-1796196897728-322730.jfif",
+    "description": "AC1900 dual-band gigabit router, ideal for large homes and gaming."
+  },
+  {
+    "id": 3,
+    "name": "Asus RT-AX58U WiFi 6",
+    "category": "Router",
+    "brand": "Asus",
+    "price": 17000,
+    "stock": 18,
+    "rating": 4.5,
+    "image": "/uploads/product-1796196928327-490477.jpg",
+    "description": "WiFi 6 router with AiProtection, 2.4/5GHz, great for streaming."
+  },
+  {
+    "id": 4,
+    "name": "Linksys MR7350 Mesh Router",
+    "category": "Router",
+    "brand": "Linksys",
+    "price": 13000,
+    "stock": 12,
+    "rating": 4.4,
+    "image": "/uploads/product-1796196970375-398687.jpg",
+    "description": "Mesh WiFi 6 router, covers up to 1700 sq ft, easy app setup."
+  },
+  {
+    "id": 5,
+    "name": "TP-Link EAP225 Omada Access Point",
+    "category": "Hotspot",
+    "brand": "TP-Link",
+    "price": 8000,
+    "stock": 30,
+    "rating": 4.6,
+    "image": "/uploads/product-1796197006648-844371.jpg",
+    "description": "Ceiling-mount wireless access point, PoE, perfect for cafes & offices."
+  },
+  {
+    "id": 6,
+    "name": "Ubiquiti UniFi U6-Lite AP",
+    "category": "Hotspot",
+    "brand": "Ubiquiti",
+    "price": 17000,
+    "stock": 20,
+    "rating": 4.8,
+    "image": "/uploads/product-1796197040512-279433.jpeg",
+    "description": "Enterprise-grade WiFi 6 access point with cloud management."
+  },
+  {
+    "id": 7,
+    "name": "TP-Link RE550 Range Extender",
+    "category": "Extender",
+    "brand": "TP-Link",
+    "price": 6500,
+    "stock": 40,
+    "rating": 4.3,
+    "image": "/uploads/product-1796197071519-177120.jfif",
+    "description": "AC1900 WiFi extender, dual-band, covers up to 2800 sq ft."
+  },
+  {
+    "id": 8,
+    "name": "Netgear EX8000 Tri-band Extender",
+    "category": "Extender",
+    "brand": "Netgear",
+    "price": 12000,
+    "stock": 22,
+    "rating": 4.5,
+    "image": "/uploads/product-1796197100935-255415.jfif",
+    "description": "Tri-band WiFi mesh extender, 3Gbps, one WiFi name, smart roaming."
+  },
+  {
+    "id": 9,
+    "name": "TP-Link TL-SG108 8-Port Switch",
+    "category": "Networking",
+    "brand": "TP-Link",
+    "price": 4000,
+    "stock": 50,
+    "rating": 4.7,
+    "image": "/uploads/product-1796197128231-893511.jpg",
+    "description": "Gigabit unmanaged switch, plug & play, metal casing."
+  },
+  {
+    "id": 10,
+    "name": "Cat6 Ethernet Cable 50ft",
+    "category": "Networking",
+    "brand": "Generic",
+    "price": 1500,
+    "stock": 100,
+    "rating": 4.6,
+    "image": "/uploads/product-1796197161054-31599.jpg",
+    "description": "High-speed Cat6 ethernet cable, RJ45, for routers & switches."
+  },
+  {
+    "id": 11,
+    "name": "WiFi Router Wall Mount Bracket",
+    "category": "Accessory",
+    "brand": "Generic",
+    "price": 1000,
+    "stock": 75,
+    "rating": 4.2,
+    "image": "/uploads/product-1796197188951-429674.jpg",
+    "description": "Universal router wall mount, easy install, screw kit included."
+  },
+  {
+    "id": 12,
+    "name": "PoE Injector Adapter 48V",
+    "category": "Accessory",
+    "brand": "TP-Link",
+    "price": 2500,
+    "stock": 35,
+    "rating": 4.4,
+    "image": "/uploads/product-1796197213183-199762.jpg",
+    "description": "PoE injector for access points and IP cameras, 48V."
+  }
+]

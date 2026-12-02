@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyberspace Cafe | Cyber • WiFi • CCTV • Hotspots • Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo"><i class="fas fa-wifi"></i> Cyberspace <span>Cafe</span></a>
+      
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="#services">Services</a>
+        <a href="shop.html">Shop</a>
+        <a href="#booking">Book Service</a>
+        <a href="track.html" style="color: var(--primary); font-weight: 700;">Track Order</a>        
+        <!-- ADMIN LINK -->
+        <a href="admin-login.html" style="color: var(--primary); font-weight: 700; border-left: 1px solid var(--border); padding-left: 20px;">
+          <i class="fas fa-user-shield"></i> Admin
+        </a>
+      </nav>
+
+      <a href="cart.html" class="cart-btn" aria-label="Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Your digital hub for <span class="highlight">connectivity</span> & security</h1>
+        <p>Cyber cafe services, blazing-fast WiFi, CCTV installation, hotspot setup — plus a full store for routers and networking gear.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Book a service</a>
+          <a href="shop.html" class="btn btn-outline"><i class="fas fa-store"></i> Shop WiFi products</a>
+        </div>
+        <div class="hero-stats">
+          <div><span class="stat-number">500+</span><span class="stat-label">Happy clients</span></div>
+          <div><span class="stat-number">24/7</span><span class="stat-label">Tech support</span></div>
+          <div><span class="stat-number">99.9%</span><span class="stat-label">Uptime</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card"><i class="fas fa-desktop"></i><span>Cyber Cafe</span></div>
+        <div class="visual-card"><i class="fas fa-wifi"></i><span>WiFi Zone</span></div>
+        <div class="visual-card"><i class="fas fa-video"></i><span>CCTV</span></div>
+        <div class="visual-card"><i class="fas fa-broadcast-tower"></i><span>Hotspot</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" style="background:#fff;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Complete digital & security services</h2>
+        <p>From internet access to surveillance — we've got you covered.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="fas fa-laptop service-icon"></i>
+          <h3>Cyber Cafe</h3>
+          <p>High-speed browsing, printing, scanning, and digital assistance.</p>
+          <ul class="service-features">
+            <li><i class="fas fa-check"></i> High-speed internet</li>
+            <li><i class="fas fa-check"></i> Printing & scanning</li>
+            <li><i class="fas fa-check"></i> Document help</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-wifi service-icon"></i>
+          <h3>WiFi Services</h3>
+          <p>Reliable wireless internet for home, office, or business — full setup.</p>
+          <ul class="service-features">
+            <li><i class="fas fa-check"></i> Router installation</li>
+            <li><i class="fas fa-check"></i> Network optimization</li>
+            <li><i class="fas fa-check"></i> Secure guest access</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-shield-alt service-icon"></i>
+          <h3>CCTV Installation</h3>
+          <p>Professional CCTV systems with remote monitoring and HD recording.</p>
+          <ul class="service-features">
+            <li><i class="fas fa-check"></i> HD camera setup</li>
+            <li><i class="fas fa-check"></i> Remote viewing</li>
+            <li><i class="fas fa-check"></i> 24/7 recording</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-broadcast-tower service-icon"></i>
+          <h3>Hotspot Setup</h3>
+          <p>Branded captive portals and reliable guest WiFi for your venue.</p>
+          <ul class="service-features">
+            <li><i class="fas fa-check"></i> Captive portal</li>
+            <li><i class="fas fa-check"></i> Bandwidth control</li>
+            <li><i class="fas fa-check"></i> User analytics</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING SECTION -->
+  <section id="booking" style="background:var(--light);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Book a service</h2>
+        <p>Schedule a visit from our experts — it only takes a minute.</p>
+      </div>
+      <div style="max-width:600px;margin:0 auto;background:#fff;border-radius:22px;padding:32px;border:1px solid var(--border);">
+        <form id="bookingForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full name</label>
+              <input type="text" name="name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" name="phone" required placeholder="+254 746 828 136">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Service</label>
+            <select name="service" id="serviceSelect" required></select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preferred date</label>
+              <input type="date" name="date" required>
+            </div>
+            <div class="form-group">
+              <label>Notes (optional)</label>
+              <input type="text" name="notes" placeholder="Any special requests">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-paper-plane"></i> Request booking</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section style="background:#fff;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why choose Cyberspace Cafe?</h2>
+        <p>Technical expertise with a customer-first approach.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" style="text-align:center;">
+          <i class="fas fa-bolt service-icon"></i><h3>Fast response</h3><p>Same-day service for urgent needs.</p>
+        </div>
+        <div class="service-card" style="text-align:center;">
+          <i class="fas fa-user-tie service-icon"></i><h3>Certified experts</h3><p>Trained in networking & security.</p>
+        </div>
+        <div class="service-card" style="text-align:center;">
+          <i class="fas fa-tag service-icon"></i><h3>Affordable pricing</h3><p>Transparent rates, no hidden fees.</p>
+        </div>
+        <div class="service-card" style="text-align:center;">
+          <i class="fas fa-headset service-icon"></i><h3>24/7 support</h3><p>Round-the-clock technical help.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><i class="fas fa-wifi"></i> Cyberspace <span>Cafe</span></a>
+          <p>Your trusted partner for digital access, connectivity, and security solutions since 2018.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#">Cyber Cafe</a></li>
+            <li><a href="#">WiFi Services</a></li>
+            <li><a href="#">CCTV Installation</a></li>
+            <li><a href="#">Hotspot Setup</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Shop</h5>
+          <ul>
+            <li><a href="shop.html?category=Router">Routers</a></li>
+            <li><a href="shop.html?category=Hotspot">Access Points</a></li>
+            <li><a href="shop.html?category=Extender">Extenders</a></li>
+            <li><a href="shop.html?category=Networking">Networking</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <!-- UPDATED LOCATION, PHONE NUMBER AND EMAIL BELOW -->
+            <li><i class="fas fa-map-marker-alt"></i> Ngong, along Forest Lane Road, Kajiado North</li>
+            <li><i class="fas fa-phone"></i> +254 746 828 136</li>
+            <li><i class="fas fa-envelope"></i> space.uvw@gmail.com</li>
+            <li><i class="fas fa-clock"></i> Mon-Sat: 9am – 9pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Cyberspace Cafe. All rights reserved.</div>
+        <div style="display:flex;gap:24px;">
+          <a href="#" style="color:#94a3b8;text-decoration:none;">Privacy</a>
+          <a href="#" style="color:#94a3b8;text-decoration:none;">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
